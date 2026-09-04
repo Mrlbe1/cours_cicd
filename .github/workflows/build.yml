@@ -1,15 +1,15 @@
 name: Build, Test and Deploy
 
 on:
-workflow_dispatch:
-inputs:
-environment:
-description: "Exercice 3 build test and deploy"
-required: true
-type: choice
-options:
-- staging
-- production
+  workflow_dispatch:
+  inputs:
+  environment:
+  description: "Exercice 3 build test and deploy"
+  required: true
+  type: choice
+  options:
+  - staging
+  - production
 
 permissions:
 contents: read
