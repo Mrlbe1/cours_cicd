@@ -1,0 +1,19 @@
+{
+  "name": "exercices",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mrlbe1/cours_cicd.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Mrlbe1/cours_cicd/issues"
+  },
+  "homepage": "https://github.com/Mrlbe1/cours_cicd#readme",
+  "description": ""
+}
