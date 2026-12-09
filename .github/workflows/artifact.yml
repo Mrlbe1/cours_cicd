@@ -1,0 +1,68 @@
+name: Build manuel
+
+on:
+  workflow_dispatch:
+  inputs:
+      environment:
+        description: "Exercice 2 Produire un artefact"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Vérifier le build
+        run: |
+          if [ ! -d dist ] || [ -z "$(ls -A dist)" ]; then
+            echo "::error::Le dossier dist/ est absent ou vide après le build"
+            exit 1
+          fi
+          echo "dist/ contient $(find dist -type f | wc -l) fichier(s)"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## Résumé du build" >> $GITHUB_STEP_SUMMARY
+          echo "| Info | Valeur |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Statut | ${{ job.status }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Lancé par | ${{ github.actor }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Branche | ${{ github.ref_name }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Commit | ${{ github.sha }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Node.js | $(node --version) |" >> $GITHUB_STEP_SUMMARY
+          echo "| npm | $(npm --version) |" >> $GITHUB_STEP_SUMMARY
+          if [ -d dist ]; then
+            echo "| Taille de dist/ | $(du -sh dist | cut -f1) |" >> $GITHUB_STEP_SUMMARY
+            echo "| Nombre de fichiers | $(find dist -type f | wc -l) |" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "### Fichiers générés" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            find dist -type f >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+          else
+            echo "| dist/ | absent |" >> $GITHUB_STEP_SUMMARY
+          fi

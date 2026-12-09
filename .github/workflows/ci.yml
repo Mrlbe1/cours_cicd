@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  description: "Exercice 1 Valider un projet"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "- **Statut du job :** ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Ref :** ${{ github.ref }}" >> $GITHUB_STEP_SUMMARY
