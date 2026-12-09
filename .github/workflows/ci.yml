@@ -1,8 +1,8 @@
+# Exercice 1 : Valider un projet
 name: CI
 
 on:
   push:
-  description: "Exercice 1 Valider un projet"
 
 permissions:
   contents: read

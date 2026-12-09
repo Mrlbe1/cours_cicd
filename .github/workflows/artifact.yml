@@ -1,10 +1,8 @@
+# Exercice 2 Produire un artefact
 name: Build manuel
 
 on:
   workflow_dispatch:
-  inputs:
-      environment:
-        description: "Exercice 2 Produire un artefact"
 
 permissions:
   contents: read
